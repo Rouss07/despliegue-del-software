@@ -1,0 +1,44 @@
+class Habitacion {
+    int numero;
+    String tipo;
+    double precioPorNoche;
+    boolean ocupada;
+
+    public Habitacion(int numero, String tipo, double precioPorNoche) {
+        this.numero = numero;
+        this.tipo = tipo;
+        this.precioPorNoche = precioPorNoche;
+        this.ocupada = false;
+    }
+}
+
+class Hotel {
+    Habitacion[] habitaciones;
+
+    public Hotel(Habitacion[] habitaciones) {
+        this.habitaciones = habitaciones;
+    }
+
+    public void reservar(int numero) {
+        for (Habitacion h : habitaciones) {
+            if (h.numero == numero) {
+                if (h.ocupada == false) { 
+                    h.ocupada = true;
+                    System.out.println("Reservado");
+                }
+            }
+        }
+    }
+
+    public void mostrarOcupacion() {
+        for (Habitacion h : habitaciones) {
+            if (h.ocupada == true) { 
+                System.out.println("Ocupada");
+            } else {
+                System.out.println("Libre");
+            }
+        }
+    }
+}
+
+
